@@ -31,3 +31,39 @@ class MeetingSummary(BaseModel):
 
 class MeetingDetail(MeetingSummary):
     lines: list[LineOut]
+
+
+class EvidenceOut(BaseModel):
+    line: int
+    quote: str
+    status: str
+    matched_line: int | None
+
+
+class ItemOut(BaseModel):
+    id: int
+    kind: str
+    ref: str
+    verification: str
+    review_status: str
+    content: dict
+    evidence: list[EvidenceOut]
+
+
+class ExtractionSummary(BaseModel):
+    requirements: int
+    user_stories: int
+    open_questions: int
+    out_of_scope: int
+    verified: int
+    partial: int
+    unverified: int
+
+
+class ExtractionOut(BaseModel):
+    meeting_id: int
+    extraction_id: int
+    model: str
+    created_at: datetime
+    summary: ExtractionSummary
+    items: list[ItemOut]

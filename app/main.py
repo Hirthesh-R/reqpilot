@@ -6,6 +6,7 @@ from fastapi import FastAPI
 from app import models  # noqa: F401  (registers the tables)
 from app.config import get_settings
 from app.db import Base, engine
+from app.routers_extraction import router as extraction_router
 from app.routers_meetings import router as meetings_router
 
 settings = get_settings()
@@ -20,11 +21,12 @@ async def lifespan(_: FastAPI):
 app = FastAPI(
     title=settings.app_name,
     description="Meeting transcript to verified requirements, user stories and acceptance criteria.",
-    version="0.2.0",
+    version="0.3.0",
     lifespan=lifespan,
 )
 
 app.include_router(meetings_router)
+app.include_router(extraction_router)
 
 
 @app.get("/api/health")
