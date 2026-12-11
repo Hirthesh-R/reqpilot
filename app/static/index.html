@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -61,10 +61,24 @@
                     <h2 id="mTitle"></h2>
                     <div class="meta" id="mMeta"></div>
                 </div>
+                <div class="head-actions">
+                <div class="export" id="exportWrap">
+                    <button class="btn ghost" id="exportBtn" aria-haspopup="true" aria-expanded="false" disabled>
+                        <svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+                        Export
+                    </button>
+                    <div class="export-menu" id="exportMenu" hidden>
+                        <label class="switch"><input type="checkbox" id="approvedOnly" checked><span></span>Approved items only</label>
+                        <button data-export="jira.csv"><b>Jira CSV</b><small>Epic + tasks + stories, ready to import</small></button>
+                        <button data-export="requirements.docx"><b>Word document</b><small>Requirements, stories, traceability matrix</small></button>
+                        <button data-export="requirements.md"><b>Markdown</b><small>For GitHub, Confluence or Notion</small></button>
+                    </div>
+                </div>
                 <button class="btn ai" id="extractBtn">
                     <svg viewBox="0 0 24 24"><path d="M12 2c.6 4.8 3.2 7.4 8 8-4.8.6-7.4 3.2-8 8-.6-4.8-3.2-7.4-8-8 4.8-.6 7.4-3.2 8-8z"/></svg>
                     <span id="extractLabel">Extract with Gemini</span>
                 </button>
+                </div>
             </div>
 
             <div class="kpis" id="kpis" hidden>
@@ -124,6 +138,6 @@
 
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
-<script src="js/app.js?v=2"></script>
+<script src="js/app.js?v=3"></script>
 </body>
 </html>

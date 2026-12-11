@@ -154,6 +154,8 @@ function speakerColour(name) {
 
 function renderMeetingHead() {
     const m = state.meeting;
+    $('exportBtn').disabled = !state.extraction;
+    toggleExportMenu(false);
     $('mTitle').textContent = m.title;
     const parts = [];
     if (m.client) parts.push(esc(m.client));
@@ -507,6 +509,40 @@ function flash(id) {
     el.classList.add('flash');
 }
 
+// ---------- Export ----------
+
+function toggleExportMenu(open) {
+    const menu = $('exportMenu');
+    const show = open === undefined ? menu.hidden : open;
+    menu.hidden = !show;
+    $('exportBtn').setAttribute('aria-expanded', String(show));
+}
+
+async function download(kind) {
+    const include = $('approvedOnly').checked ? 'approved' : 'all';
+    try {
+        const res = await fetch(API + '/meetings/' + state.meeting.id + '/export/' + kind + '?include=' + include);
+        if (!res.ok) {
+            const body = await res.json().catch(() => ({}));
+            throw new Error(body.detail || 'Export failed (' + res.status + ')');
+        }
+        const blob = await res.blob();
+        const name = (res.headers.get('Content-Disposition') || '').match(/filename="([^"]+)"/);
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = name ? name[1] : 'requirements';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        toggleExportMenu(false);
+        toast('Downloaded ' + a.download, 'success');
+        flyPlane();
+    } catch (e) {
+        toast(e.message, 'error', 6000);
+    }
+}
+
 // ---------- New meeting modal ----------
 
 function openModal() {
@@ -562,7 +598,14 @@ $('modalClose').addEventListener('click', closeModal);
 $('modalBack').addEventListener('click', (e) => { if (e.target === $('modalBack')) closeModal(); });
 $('meetingForm').addEventListener('submit', saveMeeting);
 $('extractBtn').addEventListener('click', onExtractClick);
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+$('exportBtn').addEventListener('click', (e) => { e.stopPropagation(); toggleExportMenu(); });
+$('exportMenu').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const b = e.target.closest('[data-export]');
+    if (b) download(b.dataset.export);
+});
+document.addEventListener('click', () => { if (!$('exportMenu').hidden) toggleExportMenu(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal(); toggleExportMenu(false); } });
 
 $('meetings').addEventListener('click', (e) => {
     const link = e.target.closest('.meeting-link');
