@@ -1,6 +1,8 @@
 """Request and response shapes for the API."""
 from datetime import date, datetime
 
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict, Field
 
 
@@ -40,6 +42,11 @@ class EvidenceOut(BaseModel):
     matched_line: int | None
 
 
+class ItemUpdate(BaseModel):
+    review_status: Literal["PENDING", "APPROVED", "REJECTED"] | None = None
+    text: str | None = Field(default=None, min_length=3, max_length=2000)
+
+
 class IssueOut(BaseModel):
     code: str
     severity: str
@@ -74,6 +81,9 @@ class ExtractionSummary(BaseModel):
     unverified: int
     quality_warnings: int
     possibly_missed: int
+    approved: int
+    rejected: int
+    pending: int
 
 
 class ExtractionOut(BaseModel):

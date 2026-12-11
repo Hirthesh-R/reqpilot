@@ -67,6 +67,16 @@ def _build_items(result: Extraction, transcript: dict[int, str]) -> list[Extract
     return items
 
 
+def item_out(item: ExtractedItem) -> ItemOut:
+    """One item for the API, with its quality issues worked out from its current wording."""
+    return ItemOut(
+        id=item.id, kind=item.kind, ref=item.ref, verification=item.verification,
+        review_status=item.review_status, content=item.content,
+        evidence=[EvidenceOut(**e) for e in item.evidence],
+        issues=[IssueOut(**x) for x in issues_for(item.kind, item.content)],
+    )
+
+
 def _to_out(meeting: Meeting, run: ExtractionRun) -> ExtractionOut:
     def count(kind: str) -> int:
         return sum(1 for i in run.items if i.kind == kind)
@@ -74,7 +84,7 @@ def _to_out(meeting: Meeting, run: ExtractionRun) -> ExtractionOut:
     def status(value: str) -> int:
         return sum(1 for i in run.items if i.verification == value)
 
-    issues = {i.id: issues_for(i.kind, i.content) for i in run.items}
+    items = [item_out(i) for i in run.items]
 
     cited: dict[int, list[str]] = {}
     for item in run.items:
@@ -93,15 +103,13 @@ def _to_out(meeting: Meeting, run: ExtractionRun) -> ExtractionOut:
             requirements=count("REQUIREMENT"), user_stories=count("USER_STORY"),
             open_questions=count("OPEN_QUESTION"), out_of_scope=count("OUT_OF_SCOPE"),
             verified=status("VERIFIED"), partial=status("PARTIAL"), unverified=status("UNVERIFIED"),
-            quality_warnings=sum(1 for found in issues.values() for x in found if x["severity"] == "WARNING"),
+            quality_warnings=sum(1 for i in items for x in i.issues if x.severity == "WARNING"),
             possibly_missed=len(missed),
+            approved=sum(1 for i in run.items if i.review_status == "APPROVED"),
+            rejected=sum(1 for i in run.items if i.review_status == "REJECTED"),
+            pending=sum(1 for i in run.items if i.review_status == "PENDING"),
         ),
-        items=[
-            ItemOut(id=i.id, kind=i.kind, ref=i.ref, verification=i.verification, review_status=i.review_status,
-                    content=i.content, evidence=[EvidenceOut(**e) for e in i.evidence],
-                    issues=[IssueOut(**x) for x in issues[i.id]])
-            for i in run.items
-        ],
+        items=items,
         possibly_missed=[MissedOut(**vars(m)) for m in missed],
     )
 

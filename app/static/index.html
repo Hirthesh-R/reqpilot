@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReqPilot · Meetings to verified requirements</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<header class="topbar">
+    <div class="brand">
+        <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-opacity=".35"/>
+            <circle cx="20" cy="20" r="11" fill="none" stroke="currentColor" stroke-opacity=".25"/>
+            <path class="logo-sweep" d="M20 20 L20 2 A18 18 0 0 1 35.6 11 Z"/>
+            <path d="M9 22 L31 12 L24 30 L20 23 Z" fill="#e2e8ff"/>
+            <path d="M20 23 L31 12 L22 24" fill="#9fb4ff"/>
+        </svg>
+        <div>
+            <div class="brand-name">ReqPilot</div>
+            <div class="brand-sub">Meetings → verified requirements</div>
+        </div>
+    </div>
+
+    <div class="flightpath" aria-hidden="true">
+        <svg class="plane" id="plane" viewBox="0 0 24 24"><path d="M2 12 L22 3 L16 21 L12 14 Z"/><path d="M12 14 L22 3 L13.5 15.5" opacity=".6"/></svg>
+    </div>
+
+    <div class="status" id="status"><span class="dot"></span><span id="statusText">Connecting…</span></div>
+</header>
+
+<div class="layout">
+    <aside class="sidebar">
+        <button class="btn primary full" id="newMeeting">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            New meeting
+        </button>
+        <div class="side-label">Meetings</div>
+        <ul class="meetings" id="meetings"></ul>
+    </aside>
+
+    <main class="workspace" id="workspace">
+        <section class="welcome" id="welcome">
+            <div class="radar big" aria-hidden="true"><span class="sweep"></span><b></b><b></b><b></b></div>
+            <h1>Turn a client meeting into requirements you can trust</h1>
+            <p>Paste a transcript. Gemini drafts requirements, user stories and open questions, and every item must quote the exact line it came from. ReqPilot checks every quote, flags vague wording and anything the AI missed. You approve what goes to the developers.</p>
+            <div class="welcome-actions">
+                <button class="btn primary" id="welcomeNew">New meeting</button>
+                <button class="btn ghost" id="welcomeSample">Try the clinic sample</button>
+            </div>
+        </section>
+
+        <section class="meeting" id="meeting" hidden>
+            <div class="meeting-head">
+                <div>
+                    <h2 id="mTitle"></h2>
+                    <div class="meta" id="mMeta"></div>
+                </div>
+                <button class="btn ai" id="extractBtn">
+                    <svg viewBox="0 0 24 24"><path d="M12 2c.6 4.8 3.2 7.4 8 8-4.8.6-7.4 3.2-8 8-.6-4.8-3.2-7.4-8-8 4.8-.6 7.4-3.2 8-8z"/></svg>
+                    <span id="extractLabel">Extract with Gemini</span>
+                </button>
+            </div>
+
+            <div class="kpis" id="kpis" hidden>
+                <div class="kpi"><span class="kpi-num" id="kReq">0</span><span class="kpi-lbl">Requirements</span></div>
+                <div class="kpi"><span class="kpi-num" id="kStory">0</span><span class="kpi-lbl">User stories</span></div>
+                <div class="kpi good"><span class="kpi-num" id="kVer">0%</span><span class="kpi-lbl">Quotes verified</span></div>
+                <div class="kpi warn"><span class="kpi-num" id="kWarn">0</span><span class="kpi-lbl">Quality warnings</span></div>
+                <div class="kpi miss"><span class="kpi-num" id="kMiss">0</span><span class="kpi-lbl">Possibly missed</span></div>
+                <div class="kpi ring-kpi">
+                    <svg class="ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" class="ring-bg"/><circle cx="22" cy="22" r="18" class="ring-fg" id="ringFg"/></svg>
+                    <div><span class="kpi-num" id="kRev">0/0</span><span class="kpi-lbl">Reviewed</span></div>
+                </div>
+            </div>
+
+            <div class="panes">
+                <section class="pane transcript-pane">
+                    <div class="pane-head">
+                        <h3>Transcript</h3>
+                        <span class="hint">Click a line to see what came from it</span>
+                    </div>
+                    <div class="transcript" id="transcript"></div>
+                </section>
+
+                <section class="pane items-pane">
+                    <div class="pane-head">
+                        <div class="filters" id="filters" role="tablist"></div>
+                    </div>
+                    <div class="line-filter" id="lineFilter" hidden></div>
+                    <div class="items" id="items"></div>
+                </section>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div class="modal-back" id="modalBack" hidden>
+    <form class="modal" id="meetingForm">
+        <div class="modal-head">
+            <h3>New meeting</h3>
+            <button type="button" class="icon-btn" id="modalClose" aria-label="Close">&times;</button>
+        </div>
+        <div class="grid2">
+            <label class="field"><span>Title</span><input id="fTitle" required maxlength="200" placeholder="e.g. Clinic booking kickoff"></label>
+            <label class="field"><span>Client</span><input id="fClient" maxlength="200" placeholder="e.g. Meena Clinic"></label>
+        </div>
+        <label class="field"><span>Meeting date</span><input id="fDate" type="date"></label>
+        <label class="field">
+            <span>Transcript <em>Speaker: text, one line each. Timestamps are fine.</em></span>
+            <textarea id="fTranscript" rows="12" required placeholder="Arun (BA): What problems do you face today?&#10;Meena (Client): Patients call and we double book slots."></textarea>
+        </label>
+        <div class="modal-actions">
+            <button type="button" class="btn ghost" id="loadSample">Load clinic sample</button>
+            <button type="submit" class="btn primary" id="saveMeeting">Save meeting</button>
+        </div>
+    </form>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="js/app.js?v=2"></script>
+</body>
+</html>
