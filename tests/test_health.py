@@ -1,11 +1,4 @@
-from fastapi.testclient import TestClient
-
-from app.main import app
-
-client = TestClient(app)
-
-
-def test_health_returns_ok():
+def test_health_returns_ok(client):
     response = client.get("/api/health")
 
     assert response.status_code == 200
@@ -14,7 +7,7 @@ def test_health_returns_ok():
     assert body["app"] == "ReqPilot"
 
 
-def test_health_never_exposes_the_key():
+def test_health_never_exposes_the_key(client):
     body = client.get("/api/health").json()
 
     assert set(body) == {"status", "app", "gemini_configured"}

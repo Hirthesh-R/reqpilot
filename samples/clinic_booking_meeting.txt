@@ -1,0 +1,26 @@
+[00:00:05] Arun (BA): Thanks for joining, Dr. Meena. Today I'd like to understand how appointments work at the clinic now and what you want from the new system.
+[00:00:18] Dr. Meena (Clinic Owner): Sure. Right now patients call the front desk and Kavya writes the appointment in a register. On busy mornings the phone never stops.
+[00:00:34] Kavya (Receptionist): Yes, and sometimes two patients get the same slot because I write it in the book after hanging up.
+[00:00:47] Arun (BA): So double booking is a real problem. How many doctors and how many appointments a day?
+[00:00:55] Dr. Meena (Clinic Owner): Three doctors. Around 80 appointments a day, sometimes 120 during the monsoon.
+[00:01:10] Dr. Meena (Clinic Owner): Patients must be able to book online from their phone, and they should see only the free slots for the doctor they choose.
+[00:01:24] Kavya (Receptionist): Many of our older patients will still call, so I need to book for them from the desk in the same system.
+[00:01:38] Arun (BA): What happens when a patient doesn't turn up?
+[00:01:44] Dr. Meena (Clinic Owner): No-shows are about one in ten. I want an SMS reminder the evening before, and patients should be able to cancel from that message.
+[00:02:02] Kavya (Receptionist): If someone cancels, that slot should open up again straight away.
+[00:02:12] Arun (BA): Do patients pay when they book?
+[00:02:16] Dr. Meena (Clinic Owner): Not for now. Payment at the clinic is fine. Maybe online payment later, but don't plan it for the first version.
+[00:02:30] Dr. Meena (Clinic Owner): The system should be fast and easy to use. My patients are not technical.
+[00:02:41] Arun (BA): Understood. Who else needs to see the schedule?
+[00:02:47] Dr. Meena (Clinic Owner): Each doctor should see their own appointments for the day when they log in, with the patient's name and reason for visit.
+[00:03:01] Dr. Meena (Clinic Owner): Only I should be able to see reports for all doctors, like how many patients each doctor saw this month.
+[00:03:14] Kavya (Receptionist): Can doctors block time for leave? Last month Dr. Ravi went on leave and I had to call twenty patients.
+[00:03:27] Dr. Meena (Clinic Owner): Yes, doctors must be able to block dates, and the system should warn about patients already booked on those dates.
+[00:03:41] Arun (BA): What about patient data and privacy?
+[00:03:46] Dr. Meena (Clinic Owner): Medical details must stay private. Reception can see contact details but not the doctor's notes.
+[00:03:59] Arun (BA): How long is each appointment?
+[00:04:03] Dr. Meena (Clinic Owner): Usually 15 minutes. New patients need 30 minutes. I'm not sure yet whether follow-ups should be shorter.
+[00:04:17] Kavya (Receptionist): And we're open 9 to 1 and 5 to 9, closed on Sundays.
+[00:04:26] Arun (BA): When would you like the first version?
+[00:04:30] Dr. Meena (Clinic Owner): Before Pongal if possible. The budget is limited, so focus on booking and reminders first.
+[00:04:42] Arun (BA): Great. I'll send you the requirements and user stories to review by Friday.
