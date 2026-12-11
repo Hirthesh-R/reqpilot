@@ -21,7 +21,7 @@ async def lifespan(_: FastAPI):
 app = FastAPI(
     title=settings.app_name,
     description="Meeting transcript to verified requirements, user stories and acceptance criteria.",
-    version="0.3.0",
+    version="0.4.0",
     lifespan=lifespan,
 )
 

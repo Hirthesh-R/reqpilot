@@ -119,3 +119,26 @@ def test_unknown_meeting_is_404_and_ai_is_not_called(client):
 
 def test_no_extraction_yet_is_404(client, meeting_id):
     assert client.get(f"/api/meetings/{meeting_id}/extraction").status_code == 404
+
+
+def test_story_sentence_grammar_is_fixed():
+    from app.routers_extraction import story_sentence
+
+    assert story_sentence("receptionist", "book appointments for callers", "nobody is double booked.") == \
+        "As a receptionist, I want to book appointments for callers, so that nobody is double booked."
+    assert story_sentence("As an admin", "I want to see reports", "so that I can plan") == \
+        "As an admin, I want to see reports, so that I can plan."
+
+
+def test_response_includes_quality_issues_and_possibly_missed_lines(client, meeting_id):
+    use(FakeExtractor(AI_ANSWER))
+
+    body = client.post(f"/api/meetings/{meeting_id}/extract").json()
+
+    items = items_by_ref(body)
+    assert [i["code"] for i in items["R2"]["issues"]] == ["VAGUE_TERM"]
+    assert items["R1"]["issues"] == []
+    assert body["summary"]["quality_warnings"] >= 1
+    # line 1 is the analyst's question; nothing else is left uncited in this short transcript
+    assert all(m["line_no"] != 1 for m in body["possibly_missed"])
+    assert body["summary"]["possibly_missed"] == len(body["possibly_missed"])

@@ -12,7 +12,8 @@ PROMPT_RULES = """You are a senior business analyst. Read the client meeting tra
      privacy, security or availability; CONSTRAINT = budget, deadline, opening hours or similar limits.
    - priority from the speakers' own words: must / need / required -> MUST; should / want -> SHOULD;
      maybe / later / nice to have -> COULD.
-2. user_stories: "As a <role>, I want <goal>, so that <benefit>", each with 2 to 4 acceptance criteria
+   - Capture every number, duration, limit, deadline and budget as its own requirement or constraint.
+2. user_stories: "As a <role>, I want to <goal>, so that <benefit>" (goal starts with a verb), each with 2 to 4 acceptance criteria
    written as given / when / then, based only on what was said. Link each story to its requirement refs.
 3. open_questions: anything undecided, unclear or contradictory that the analyst must follow up.
 4. out_of_scope: things the client explicitly said are not for this version.

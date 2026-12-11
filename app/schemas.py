@@ -40,6 +40,12 @@ class EvidenceOut(BaseModel):
     matched_line: int | None
 
 
+class IssueOut(BaseModel):
+    code: str
+    severity: str
+    message: str
+
+
 class ItemOut(BaseModel):
     id: int
     kind: str
@@ -48,6 +54,14 @@ class ItemOut(BaseModel):
     review_status: str
     content: dict
     evidence: list[EvidenceOut]
+    issues: list[IssueOut]
+
+
+class MissedOut(BaseModel):
+    line_no: int
+    speaker: str | None
+    sentence: str
+    signals: list[str]
 
 
 class ExtractionSummary(BaseModel):
@@ -58,6 +72,8 @@ class ExtractionSummary(BaseModel):
     verified: int
     partial: int
     unverified: int
+    quality_warnings: int
+    possibly_missed: int
 
 
 class ExtractionOut(BaseModel):
@@ -67,3 +83,4 @@ class ExtractionOut(BaseModel):
     created_at: datetime
     summary: ExtractionSummary
     items: list[ItemOut]
+    possibly_missed: list[MissedOut]
